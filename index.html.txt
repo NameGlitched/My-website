@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Taniiii ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e0,#ff4d6d,#ff85a1);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+position:relative;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.glass{
+backdrop-filter:blur(15px);
+background:rgba(255,255,255,0.15);
+padding:40px;
+border-radius:25px;
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+max-width:90%;
+z-index:2;
+}
+
+.bear{
+font-size:70px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-18px);}
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:2.7rem;
+margin-top:10px;
+}
+
+.closing{
+margin-top:15px;
+font-size:0.95rem;
+opacity:0.9;
+}
+
+.buttons{
+margin-top:30px;
+display:flex;
+justify-content:center;
+gap:50px;
+}
+
+button{
+padding:15px 35px;
+border-radius:50px;
+font-size:1rem;
+cursor:pointer;
+transition:0.3s ease;
+}
+
+#yesBtn{
+background:linear-gradient(45deg,#ff1e56,#ff4d6d);
+border:none;
+color:white;
+font-weight:bold;
+box-shadow:0 0 20px rgba(255,0,90,0.7);
+}
+
+#yesBtn:hover{
+transform:scale(1.1);
+box-shadow:0 0 35px rgba(255,0,90,1);
+}
+
+#noBtn{
+background:white;
+border:2px solid #ff1e56;
+color:#ff1e56;
+position:relative;
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+animation:floatUp linear infinite;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+from{transform:translateY(0);opacity:1;}
+to{transform:translateY(-110vh);opacity:0;}
+}
+
+#success{
+display:none;
+font-family:'Dancing Script',cursive;
+font-size:2.3rem;
+margin-top:20px;
+}
+
+.signature{
+display:none;
+margin-top:25px;
+font-family:'Dancing Script',cursive;
+font-size:1.5rem;
+opacity:0;
+animation:fadeIn 2s forwards;
+animation-delay:1s;
+}
+
+@keyframes fadeIn{
+to{opacity:1;}
+}
+
+.confetti{
+position:fixed;
+width:8px;
+height:12px;
+top:-20px;
+}
+</style>
+</head>
+<body>
+
+<!-- Hidden YouTube Music (Plays after Yes click) -->
+<iframe id="music"
+width="0"
+height="0"
+src=""
+allow="autoplay">
+</iframe>
+
+<div class="glass" id="mainContent">
+<div class="bear">🐻</div>
+<h1>Will You Be My Valentine, Taniiii ❤️?</h1>
+<div class="closing">Every love story is beautiful, but ours is my favourite</div>
+
+<div class="buttons">
+<button id="yesBtn">Yes 💖</button>
+<button id="noBtn">No</button>
+</div>
+</div>
+
+<div id="success">Happy valentine’s day babyyyyy 😌❤️🌹</div>
+<div class="signature" id="signature">From Devansh (Your Shampii 😭🤣❤️)</div>
+
+<script>
+
+// Floating hearts
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*30)+"px";
+heart.style.animationDuration=(3+Math.random()*4)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,500);
+
+// No button run away
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+function moveNo(){
+const yesRect=yesBtn.getBoundingClientRect();
+let x,y;
+do{
+x=Math.random()*(window.innerWidth-120);
+y=Math.random()*(window.innerHeight-60);
+}
+while(
+x>yesRect.left-120 &&
+x<yesRect.right+120 &&
+y>yesRect.top-60 &&
+y<yesRect.bottom+60
+);
+noBtn.style.position="fixed";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("click",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+// Yes click
+yesBtn.addEventListener("click",()=>{
+document.getElementById("mainContent").style.display="none";
+document.getElementById("success").style.display="block";
+document.getElementById("signature").style.display="block";
+
+// Start music
+document.getElementById("music").src =
+"https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&loop=1&playlist=2Vv-BfVoq4g";
+
+// Clean falling confetti (does NOT block text)
+for(let i=0;i<120;i++){
+const conf=document.createElement("div");
+conf.classList.add("confetti");
+
+conf.style.backgroundColor=`hsl(${Math.random()*360},100%,60%)`;
+conf.style.left=Math.random()*window.innerWidth+"px";
+
+document.body.appendChild(conf);
+
+conf.animate([
+{ transform:"translateY(0px) rotate(0deg)", opacity:1 },
+{ transform:`translateY(${window.innerHeight}px) rotate(720deg)`, opacity:1 }
+],{
+duration:2000+Math.random()*2000,
+easing:"ease-out"
+});
+
+setTimeout(()=>conf.remove(),4000);
+}
+
+});
+</script>
+
+</body>
+</html>
